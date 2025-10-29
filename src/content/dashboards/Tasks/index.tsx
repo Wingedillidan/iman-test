@@ -23,6 +23,7 @@ import Projects from './Projects';
 import Checklist from './Checklist';
 import Profile from './Profile';
 import TaskSearch from './TaskSearch';
+import { Raids } from './Raids';
 
 const TabsContainerWrapper = styled(Box)(
   ({ theme }) => `
@@ -109,9 +110,10 @@ const TabsContainerWrapper = styled(Box)(
 function DashboardTasks() {
   const theme = useTheme();
 
-  const [currentTab, setCurrentTab] = useState<string>('analytics');
+  const [currentTab, setCurrentTab] = useState<string>('raids');
 
   const tabs = [
+    { value: 'raids', label: 'Raids' },
     { value: 'analytics', label: 'Analytics Overview' },
     { value: 'taskSearch', label: 'Task Search' }
   ];
@@ -151,7 +153,15 @@ function DashboardTasks() {
             alignItems="stretch"
             spacing={0}
           >
+            {currentTab === 'raids' && (
+              <>
+                <Grid item xs={12}>
+                  <Raids />
+                </Grid>
+              </>
+            )}
             {currentTab === 'analytics' && (
+              // Separate this into its own directory
               <>
                 <Grid item xs={12}>
                   <Box p={4}>
